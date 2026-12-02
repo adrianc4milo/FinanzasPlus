@@ -1,0 +1,6 @@
+﻿*.class
+**/target/
+*.war
+**/.vscode/
+.DS_Store
+Thumbs.db
