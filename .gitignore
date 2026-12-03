@@ -1,0 +1,21 @@
+
+# Archivos de compilación
+target/
+bin/
+out/
+
+# Archivos de IDE
+.idea/
+.vscode/
+*.iml
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.log
+
+# Configuración local y credenciales
+.env
+application-local.properties

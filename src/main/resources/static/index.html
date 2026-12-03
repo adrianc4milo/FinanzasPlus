@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzasPlus</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <!-- Pantalla de bienvenida -->
+        <section class="tarjeta" id="bienvenida">
+
+            <h1>FinanzasPlus</h1>
+            <p class="subtitulo">Organiza tu dinero, alcanza tus metas.</p>
+
+            <h2>¡Bienvenido!</h2>
+            <p>Administra tus ingresos, gastos y ahorros de una manera sencilla.</p>
+
+            <div class="botones">
+                <button onclick="mostrarLogin()">Iniciar sesión</button>
+                <button class="boton-secundario" onclick="mostrarRegistro()">Registrarse</button>
+            </div>
+
+            <p class="pie">Tu dinero, mejor organizado.</p>
+
+        </section>
+
+        <!-- Pantalla de inicio de sesión -->
+        <section class="tarjeta oculto" id="login">
+
+            <h1>FinanzasPlus</h1>
+            <h2>Iniciar sesión</h2>
+            <p class="subtitulo">Ingresa a tu cuenta</p>
+
+            <form id="formLogin">
+                <label>Correo electrónico</label>
+                <input type="email" id="correoLogin" required>
+
+                <label>Contraseña</label>
+                <input type="password" id="contrasenaLogin" required>
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <p class="mensaje" id="mensajeLogin"></p>
+
+            <p class="enlace">
+                ¿No tienes cuenta?
+                <a href="#" onclick="mostrarRegistro()">Regístrate</a>
+            </p>
+
+            <button class="boton-secundario" onclick="mostrarBienvenida()">Volver</button>
+
+        </section>
+
+
+        
+<!-- Panel principal -->
+<section id="panel" class="oculto panel-app">
+
+    <header class="encabezado">
+        <button class="boton-menu" onclick="alternarMenu()">☰</button>
+        <h1>FinanzasPlus</h1>
+        <span id="nombreUsuario"></span>
+    </header>
+
+    <aside id="menuLateral" class="menu-lateral">
+        <h2>Menú</h2>
+        <button onclick="cambiarSeccion('inicio')">Inicio</button>
+
+        <button onclick="cambiarSeccion('cuentas')">Mis cuentas</button>
+
+        <button onclick="cambiarSeccion('categorias')">Categorías</button>
+
+        <button onclick="cambiarSeccion('movimientos')">Ingresos y gastos</button>
+
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </aside>
+
+    <div class="contenido-panel">
+
+        <!-- Inicio -->
+        <div id="seccion-inicio">
+            <h2>Resumen financiero</h2>
+            <p id="correoUsuario"></p>
+
+            <div class="tarjetas-resumen">
+
+    <article class="tarjeta-resumen">
+        <h3>Saldo total</h3>
+        <p id="saldoTotal">$0</p>
+    </article>
+
+    <article class="tarjeta-resumen">
+        <h3>Ingresos</h3>
+        <p id="totalIngresos">$0</p>
+    </article>
+
+    <article class="tarjeta-resumen">
+        <h3>Gastos</h3>
+        <p id="totalGastos">$0</p>
+    </article>
+
+</div>
+
+<h2>Últimos movimientos</h2>
+<div id="listaUltimosMovimientos"></div>
+
+</div>
+
+        <!-- Cuentas -->
+        
+    <div id="seccion-cuentas" class="oculto">
+
+    <h2>Mis cuentas</h2>
+    <p>Administra tus cuentas bancarias y tu dinero disponible.</p>
+
+    <form id="formCuenta" class="form-cuenta">
+
+        <label>Nombre de la cuenta</label>
+        <input type="text" id="nombreCuenta" placeholder="Ej: Nequi" required>
+
+        <label>Tipo de cuenta</label>
+        <select id="tipoCuenta" required>
+            <option value="">Selecciona una opción</option>
+            <option value="AHORROS">Ahorros</option>
+            <option value="CORRIENTE">Corriente</option>
+            <option value="EFECTIVO">Efectivo</option>
+            <option value="DIGITAL">Digital</option>
+        </select>
+
+        <label>Saldo inicial</label>
+        <input type="number" id="saldoCuenta" min="0" step="0.01" value="0" required>
+
+        <label>Descripción</label>
+        <input type="text" id="descripcionCuenta" placeholder="Descripción opcional">
+
+        <button type="submit">Agregar cuenta</button>
+
+    </form>
+
+    <p id="mensajeCuenta" class="mensaje"></p>
+
+    <h2>Cuentas registradas</h2>
+    <div id="listaCuentas"></div>
+
+    </div>    
+        
+
+<!-- Categorías -->
+<div id="seccion-categorias" class="oculto">
+
+    <h2>Mis categorías</h2>
+    <p>Administra las categorías de tus ingresos y gastos.</p>
+
+    <form id="formCategoria" class="form-cuenta">
+
+        <label>Nombre de la categoría</label>
+        <input type="text" id="nombreCategoria"
+               placeholder="Ej: Mascotas" required>
+
+        <label>Tipo de categoría</label>
+        <select id="tipoCategoria" required>
+            <option value="">Selecciona una opción</option>
+            <option value="INGRESO">Ingreso</option>
+            <option value="GASTO">Gasto</option>
+        </select>
+
+        <label>Descripción</label>
+        <input type="text" id="descripcionCategoria"
+               placeholder="Descripción opcional">
+
+        <button type="submit">Crear categoría</button>
+
+    </form>
+
+    <p id="mensajeCategoria" class="mensaje"></p>
+
+    <h2>Categorías registradas</h2>
+    <div id="listaCategorias"></div>
+
+</div>
+
+<!-- Ingresos y gastos -->
+
+<div id="seccion-movimientos" class="oculto">
+
+    <h2>Ingresos y gastos</h2>
+    <p>Registra y consulta tus movimientos financieros.</p>
+
+    <form id="formMovimiento" class="form-cuenta">
+
+        <label>Tipo de movimiento</label>
+        <select id="tipoMovimiento" required>
+            <option value="">Selecciona</option>
+            <option value="INGRESO">Ingreso</option>
+            <option value="GASTO">Gasto</option>
+        </select>
+
+        <label>Cuenta</label>
+        <select id="cuentaMovimiento" required>
+            <option value="">Selecciona una cuenta</option>
+        </select>
+
+        <label>Categoría</label>
+        <select id="categoriaMovimiento" required>
+            <option value="">Selecciona una categoría</option>
+        </select>
+
+        <label>Monto</label>
+        <input type="number" id="montoMovimiento"
+               min="0.01" step="0.01" required>
+
+        <label>Fecha y hora</label>
+        <input type="datetime-local" id="fechaMovimiento" required>
+
+        <label>Descripción</label>
+        <input type="text" id="descripcionMovimiento"
+               placeholder="Descripción del movimiento">
+
+        <button type="submit">Guardar movimiento</button>
+
+    </form>
+
+    <p id="mensajeMovimiento" class="mensaje"></p>
+    <h2>Movimientos registrados</h2>
+    <div id="listaMovimientos"></div>
+
+</div>
+
+    </main>
+
+</section>
+
+
+
+        <!-- Pantalla de registro -->
+        <section class="tarjeta oculto" id="registro">
+
+            <h1>FinanzasPlus</h1>
+            <h2>Crear cuenta</h2>
+            <p class="subtitulo">Regístrate para comenzar</p>
+
+            <form id="formRegistro">
+                <label>Nombre completo</label>
+                <input type="text" id="nombreRegistro" required>
+
+                <label>Correo electrónico</label>
+                <input type="email" id="correoRegistro" required>
+
+                <label>Contraseña</label>
+                <input type="password" id="contrasenaRegistro" required>
+
+                <button type="submit">Crear cuenta</button>
+            </form>
+
+            <p class="mensaje" id="mensajeRegistro"></p>
+
+            <p class="enlace">
+                ¿Ya tienes cuenta?
+                <a href="#" onclick="mostrarLogin()">Inicia sesión</a>
+            </p>
+
+            <button class="boton-secundario" onclick="mostrarBienvenida()">Volver</button>
+
+        </section>
+
+    </main>
+
+    <script src="javascript/app.js"></script>
+</body>
+</html>
