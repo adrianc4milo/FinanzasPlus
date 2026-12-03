@@ -152,39 +152,53 @@
     </div>    
         
 
-<!-- Categorías -->
+
+<!-- CATEGORÍAS -->
 <div id="seccion-categorias" class="oculto">
 
     <h2>Mis categorías</h2>
     <p>Administra las categorías de tus ingresos y gastos.</p>
 
+    <!-- FORMULARIO PARA CREAR CATEGORÍAS -->
     <form id="formCategoria" class="form-cuenta">
 
-        <label>Nombre de la categoría</label>
-        <input type="text" id="nombreCategoria"
-               placeholder="Ej: Mascotas" required>
+        <h3>Crear nueva categoría</h3>
 
-        <label>Tipo de categoría</label>
+        <label for="nombreCategoria">Nombre de la categoría</label>
+        <input
+            type="text"
+            id="nombreCategoria"
+            placeholder="Ej: Mascotas"
+            required
+        >
+
+        <label for="tipoCategoria">Tipo de categoría</label>
         <select id="tipoCategoria" required>
             <option value="">Selecciona una opción</option>
             <option value="INGRESO">Ingreso</option>
             <option value="GASTO">Gasto</option>
         </select>
 
-        <label>Descripción</label>
-        <input type="text" id="descripcionCategoria"
-               placeholder="Descripción opcional">
+        <label for="descripcionCategoria">Descripción</label>
+        <input
+            type="text"
+            id="descripcionCategoria"
+            placeholder="Descripción opcional"
+        >
 
         <button type="submit">Crear categoría</button>
 
     </form>
 
+    <!-- MENSAJE DE CONFIRMACIÓN -->
     <p id="mensajeCategoria" class="mensaje"></p>
 
+    <!-- LISTA DE CATEGORÍAS -->
     <h2>Categorías registradas</h2>
     <div id="listaCategorias"></div>
 
 </div>
+
 
 <!-- Ingresos y gastos -->
 

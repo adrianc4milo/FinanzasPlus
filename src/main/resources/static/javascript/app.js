@@ -178,56 +178,6 @@ async function cambiarSeccion(seccion) {
     }
 }
 
-// CAMBIAR ENTRE SECCIONES
-
-async function cambiarSeccion(seccion) {
-
-    const secciones = [
-        "inicio",
-        "cuentas",
-        "categorias",
-        "movimientos"
-    ];
-
-    // Ocultar todas las secciones
-    secciones.forEach(function(nombre) {
-        const elemento = document.getElementById("seccion-" + nombre);
-
-        if (elemento) {
-            elemento.classList.add("oculto");
-        }
-    });
-
-    // Mostrar la sección seleccionada
-    const seleccionada = document.getElementById("seccion-" + seccion);
-
-    if (seleccionada) {
-        seleccionada.classList.remove("oculto");
-    }
-
-    // Cerrar el menú lateral
-    document.getElementById("menuLateral").classList.remove("activo");
-
-    // Cargar los datos
-    if (seccion === "cuentas") {
-        await cargarCuentas();
-    }
-
-    if (seccion === "categorias") {
-        await cargarCategoriasLista();
-    }
-
-    if (seccion === "movimientos") {
-        await prepararMovimientos();
-        await cargarMovimientos();
-    }
-
-    if (seccion === "inicio") {
-        await cargarCuentas();
-        await cargarMovimientos();
-    }
-}
-
 
 // CERRAR SESIÓN
 
@@ -419,9 +369,57 @@ async function cargarCategoriasLista() {
 }
 
 
+ // REGISTRAR UNA CATEGORÍA
+
+document.getElementById("formCategoria").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const categoria = {
+        nombre: document.getElementById("nombreCategoria").value,
+        tipoCategoria: document.getElementById("tipoCategoria").value,
+        descripcion: document.getElementById("descripcionCategoria").value,
+        estado: true,
+        usuario: {
+            idUsuario: Number(localStorage.getItem("usuarioId"))
+        }
+    };
+
+    try {
+
+        const respuesta = await fetch("/api/categorias", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(categoria)
+        });
+
+        if (!respuesta.ok) {
+            throw new Error(await respuesta.text());
+        }
+
+        document.getElementById("mensajeCategoria").textContent =
+            "Categoría registrada correctamente.";
+
+        document.getElementById("formCategoria").reset();
+
+        await cargarCategoriasLista();
+
+    } catch (error) {
+
+        console.error("Error al registrar categoría:", error);
+
+        document.getElementById("mensajeCategoria").textContent =
+            "No se pudo registrar la categoría.";
+
+    }
+
+});
+
+
 
 // CARGAR CATEGORÍAS SEGÚN EL MOVIMIENTO
-
 
 async function cargarCategorias() {
 
@@ -548,9 +546,9 @@ document.getElementById("formMovimiento").addEventListener("submit", async funct
 // CONSULTAR Y CALCULAR INGRESOS Y GASTOS
 
 
-// =====================================
+
 // CONSULTAR Y MOSTRAR MOVIMIENTOS
-// =====================================
+
 
 async function cargarMovimientos() {
 
